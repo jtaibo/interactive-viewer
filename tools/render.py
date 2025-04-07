@@ -37,7 +37,7 @@ if __name__ == '__main__':
     parser.add_argument('-f',   '--frequency',
                         help='intermediate image output frequency (s)', type=int)
     parser.add_argument('-m',   '--metrics',
-                        help='difference metrics', nargs='+', choices=['l1', 'l2', 'mrse', 'mape', 'smape', 'dssim'], type=str)
+                        help='difference metrics', nargs='+', choices=['l1', 'l2', 'rmse', 'mape', 'smape', 'dssim'], type=str)
     parser.add_argument('-eps', '--epsilon',
                         help='epsilon value', type=float, default=1e-2)
     parser.add_argument('-c',   '--clip',

@@ -11,7 +11,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from PIL import Image
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-from skimage.measure import compare_ssim, compare_psnr
+#from skimage.measure import compare_ssim, compare_psnr
+from skimage.metrics import structural_similarity # as compare_ssim
+
 COLOR_MAP = 'viridis'
 
 
@@ -23,7 +25,7 @@ def compute_metric(ref, test, metric, eps=1e-2):
         error = np.abs(diff)
     elif (metric == 'l2'):    # Squared error
         error = diff * diff
-    elif (metric == 'mrse'):  # Relative squared error
+    elif (metric == 'rmse'):  # Relative squared error
         error = diff * diff / (ref * ref + eps)
     elif (metric == 'mape'):  # Relative absolute error
         error = np.abs(diff) / (ref + eps)
@@ -33,9 +35,14 @@ def compute_metric(ref, test, metric, eps=1e-2):
         # Tonemap the images before SSIM
         ref_tonemap = np.array(pyexr.tonemap(ref) * 255, dtype=np.uint8)
         test_tonemap = np.array(pyexr.tonemap(test) * 255, dtype=np.uint8)
-        error = 1.0 - compare_ssim(ref_tonemap,
+        # error = 1.0 - compare_ssim(ref_tonemap,
+        #                            test_tonemap,
+        #                            multichannel=True,
+        #                            full=True)[1]
+        error = 1.0 - structural_similarity(ref_tonemap,
                                    test_tonemap,
-                                   multichannel=True,
+                                   #multichannel=True,
+                                   channel_axis = 2,
                                    full=True)[1]
     else:
         raise ValueError('Invalid metric')
