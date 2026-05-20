@@ -19,7 +19,7 @@ def add_to_index(root_dir, scene_name):
 
     index = os.path.join(root_dir, 'index.html')
     soup = Soup(open(index).read(), 'html.parser')
-    scenes = soup.findAll('div', {"class": 'element-container'})[0]
+    scenes = soup.find_all('div', {"class": 'element-container'})[0]
     new_scene = soup.new_tag('div', **{'class': 'report-preview'})
     path_dir = os.path.join('scenes', scene_name.lower().replace(' ', '-'))
     scene_link = soup.new_tag('a', href=os.path.join(path_dir, 'index.html'))
@@ -138,12 +138,12 @@ if __name__ == '__main__':
     print(f'Main HTML path: {main_index_fname}')
     if not os.path.exists(main_index_fname):
         # Copy the dumy main index
-        shutil.copy(os.path.join(os.path.dirname(__file__), 'index.html'), main_index_fname)
+        shutil.copyfile(os.path.join(os.path.dirname(__file__), 'index.html'), main_index_fname)
 
     # Copy utils is there missing
     utils_path = os.path.join(args.root, 'utils')
     if not os.path.exists(utils_path):
-        shutil.copytree(os.path.join(interactive_dir, "utils"), utils_path)
+        shutil.copytree(os.path.join(interactive_dir, "utils"), utils_path, copy_function=shutil.copyfile)
 
     # Update directory index and create dummy file for new scene
     if args.action == 'add':

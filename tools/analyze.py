@@ -28,7 +28,10 @@ def generate_thumbnail(path_dir, ref):
     """Generate thumbnail image for index."""
 
     thumb_w, thumb_h = 640, 360
-    img = Image.fromarray((pyexr.tonemap(ref) * 255).astype(np.uint8))
+    if (ref.dtype in NP_INT_TYPES):
+        img = Image.fromarray(ref.astype(np.uint8))
+    else:
+        img = Image.fromarray((pyexr.tonemap(ref) * 255).astype(np.uint8))
     w, h = img.size
     resized_h = [w, h].index(max([w, h]))
     ratio = thumb_h / h if resized_h else thumb_w / w
@@ -417,10 +420,14 @@ if __name__ == '__main__':
         print('  * {}'.format(t))
 
     # Load images
-    ref = load_img(reference) * exposure
+    ref = load_img(reference)
+    if ref.dtype not in NP_INT_TYPES:
+        ref = ref * exposure
     test_configs, test_names = [], []
     for i, t in enumerate(tests):
-        img = load_img(t) * exposure
+        img = load_img(t)
+        if img.dtype not in NP_INT_TYPES:
+            img = img * exposure
         if names:
             test_name = names[i]
         else:
