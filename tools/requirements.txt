@@ -6,3 +6,5 @@ Pillow
 bs4
 html5lib
 scikit-image
+pyvips
+pyvips-binary
